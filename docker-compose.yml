@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  yt_pipeline:
+    build: .
+    container_name: yt_trending_pipeline
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    restart: "no"
+
+  yt_dashboard:
+    build: .
+    container_name: yt_trending_dashboard
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    command: ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports:
+      - "8501:8501"
+    depends_on:
+      - yt_pipeline
+    restart: "no"
