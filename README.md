@@ -186,8 +186,6 @@ Feature	Benefit
 Airflow/Prefect orchestration	Production-grade scheduling
 Cloud warehouse (Snowflake/BigQuery/Postgres)	Scalable analytics
 Data retention (daily snapshots)	Trend analysis over time
-Streamlit or Power BI dashboard	Visualization for business insights
-
 
 ⸻
 
